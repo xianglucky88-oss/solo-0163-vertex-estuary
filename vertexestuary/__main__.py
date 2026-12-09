@@ -1,6 +1,7 @@
 """运行具名业务样例。"""
 import argparse
 import json
+import sys
 from . import Options, diffuse
 from .graph.degree import weighted_degrees
 from .report.compare import max_difference
@@ -12,6 +13,17 @@ from .work.holdout import holdout
 
 CASES = ('components', 'degrees', 'iterate', 'direct', 'compare', 'budget',
          'decisions', 'rounds', 'holdout', 'validation')
+
+ROUTE_SUBCOMMANDS = ('routes', 'route')
+
+
+def _maybe_dispatch_routes(argv):
+    """把 ``python3 -m vertexestuary routes ...`` 转发给路线查询 CLI。"""
+    if argv and argv[0] in ROUTE_SUBCOMMANDS:
+        from .routes.cli import main as routes_main
+        return routes_main(argv[1:])
+    return None
+
 
 def run(case):
     graph, catalog, seeds = example()
@@ -40,6 +52,9 @@ def run(case):
     raise RuntimeError('invalid seed unexpectedly accepted')
 
 def main():
+    route_rc = _maybe_dispatch_routes(sys.argv[1:])
+    if route_rc is not None:
+        raise SystemExit(route_rc)
     parser = argparse.ArgumentParser()
     parser.add_argument('case', nargs='?', choices=CASES)
     selection = parser.parse_args().case
