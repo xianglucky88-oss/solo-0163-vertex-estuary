@@ -38,6 +38,11 @@
 - `vertexestuary/work/solve.py` — 从图和用户种子执行完整扩散。
 - `vertexestuary/work/rounds.py` — 在同一图上独立求解多组标注轮次。
 - `vertexestuary/work/holdout.py` — 将每个固定标签按留一轮次还原为预测目标。
+- `vertexestuary/partition/shard.py` — 分片的顶点、区内边表与跨区边输入契约。
+- `vertexestuary/partition/assembly.py` — 对账跨区边并装配整图，拆分区内/跨区转移行。
+- `vertexestuary/partition/sweep.py` — 区内边与跨区边共同作用的分片同步更新。
+- `vertexestuary/partition/iterate.py` — 分片批量迭代，按整图残差判定收敛。
+- `vertexestuary/partition/batch.py` — 跨区批推理完整入口，固定标签与跨区边共同决定概率。
 - `vertexestuary/sample.py` — 提供带平行边和无种子组件的本地输入。
 - `vertexestuary/__init__.py` — 公开完整图扩散库的入口。
 - `vertexestuary/__main__.py` — 运行具名业务样例。
@@ -58,5 +63,6 @@ Python 3.11.2, no external dependencies. The example module executes the library
 - `rounds`：按输入顺序输出独立种子轮次。异轮种子串用会改变结果覆盖。
 - `holdout`：重算留一标签的预测与弃权。撤回组件唯一种子导致弃权。
 - `validation`：未知顶点种子的错误可见。未知顶点不能进入求解。
+- `partitions`：保留区内边表的跨区批推理。改变分区、输入顺序或跨区边归属后，按顶点身份与整图扩散的绝对误差不超过 1e-8；无种子连通分量仍弃权，预算耗尽保留预测且未达整图残差不标收敛。
 
 公开工作流使用离线样例。测试套件延期。
