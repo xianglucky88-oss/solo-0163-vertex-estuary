@@ -1,0 +1,53 @@
+{
+  "language": "Python 3.11.2",
+  "platform": "Linux",
+  "project_shape": "library",
+  "source_extensions": [
+    ".py"
+  ],
+  "testing": "deferred",
+  "build_command": "python3 -m compileall -q vertexestuary",
+  "run_command": "python3 -B -m vertexestuary",
+  "workflow_checks": [
+    {
+      "workflow_id": "components",
+      "command": "python3 -B -m vertexestuary components"
+    },
+    {
+      "workflow_id": "degrees",
+      "command": "python3 -B -m vertexestuary degrees"
+    },
+    {
+      "workflow_id": "iterate",
+      "command": "python3 -B -m vertexestuary iterate"
+    },
+    {
+      "workflow_id": "direct",
+      "command": "python3 -B -m vertexestuary direct"
+    },
+    {
+      "workflow_id": "compare",
+      "command": "python3 -B -m vertexestuary compare"
+    },
+    {
+      "workflow_id": "budget",
+      "command": "python3 -B -m vertexestuary budget"
+    },
+    {
+      "workflow_id": "decisions",
+      "command": "python3 -B -m vertexestuary decisions"
+    },
+    {
+      "workflow_id": "rounds",
+      "command": "python3 -B -m vertexestuary rounds"
+    },
+    {
+      "workflow_id": "holdout",
+      "command": "python3 -B -m vertexestuary holdout"
+    },
+    {
+      "workflow_id": "validation",
+      "command": "python3 -B -m vertexestuary validation"
+    }
+  ]
+}

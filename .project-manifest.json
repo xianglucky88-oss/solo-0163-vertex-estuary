@@ -1,0 +1,474 @@
+{
+  "name": "solo-0163-vertex-estuary",
+  "project_shape": "library",
+  "modules": [
+    {
+      "id": "vertexestuary.graph.edge",
+      "responsibility": "带权边的输入契约。",
+      "paths": [
+        "vertexestuary/graph/edge.py"
+      ]
+    },
+    {
+      "id": "vertexestuary.graph.index",
+      "responsibility": "图顶点的稳定整数编号。",
+      "paths": [
+        "vertexestuary/graph/index.py"
+      ]
+    },
+    {
+      "id": "vertexestuary.graph.adjacency",
+      "responsibility": "构建合并平行边后的稀疏邻接行。",
+      "paths": [
+        "vertexestuary/graph/adjacency.py"
+      ]
+    },
+    {
+      "id": "vertexestuary.graph.weights",
+      "responsibility": "将稀疏边权转换为随机游走转移权。",
+      "paths": [
+        "vertexestuary/graph/weights.py"
+      ]
+    },
+    {
+      "id": "vertexestuary.graph.components",
+      "responsibility": "独立标记图中的连通组件。",
+      "paths": [
+        "vertexestuary/graph/components.py"
+      ]
+    },
+    {
+      "id": "vertexestuary.graph.model",
+      "responsibility": "持有不可变图快照。",
+      "paths": [
+        "vertexestuary/graph/model.py"
+      ]
+    },
+    {
+      "id": "vertexestuary.graph.degree",
+      "responsibility": "计算图顶点的加权度。",
+      "paths": [
+        "vertexestuary/graph/degree.py"
+      ]
+    },
+    {
+      "id": "vertexestuary.labels.catalog",
+      "responsibility": "固定概率列使用的标签顺序。",
+      "paths": [
+        "vertexestuary/labels/catalog.py"
+      ]
+    },
+    {
+      "id": "vertexestuary.labels.seeds",
+      "responsibility": "核对固定种子和标签目录的一致性。",
+      "paths": [
+        "vertexestuary/labels/seeds.py"
+      ]
+    },
+    {
+      "id": "vertexestuary.labels.evidence",
+      "responsibility": "按组件定位可用于推断的种子。",
+      "paths": [
+        "vertexestuary/labels/evidence.py"
+      ]
+    },
+    {
+      "id": "vertexestuary.labels.vectors",
+      "responsibility": "构造明确标签和均匀先验的概率行。",
+      "paths": [
+        "vertexestuary/labels/vectors.py"
+      ]
+    },
+    {
+      "id": "vertexestuary.solve.options",
+      "responsibility": "验证扩散迭代预算和停止配置。",
+      "paths": [
+        "vertexestuary/solve/options.py"
+      ]
+    },
+    {
+      "id": "vertexestuary.solve.initial",
+      "responsibility": "生成种子固定且可识别无证据组件的初始状态。",
+      "paths": [
+        "vertexestuary/solve/initial.py"
+      ]
+    },
+    {
+      "id": "vertexestuary.solve.stencil",
+      "responsibility": "对自由顶点应用归一化邻域算子。",
+      "paths": [
+        "vertexestuary/solve/stencil.py"
+      ]
+    },
+    {
+      "id": "vertexestuary.solve.residual",
+      "responsibility": "计算阶段变化和已发布概率的方程残差。",
+      "paths": [
+        "vertexestuary/solve/residual.py"
+      ]
+    },
+    {
+      "id": "vertexestuary.solve.sweep",
+      "responsibility": "使用同一版本概率计算一次同步更新。",
+      "paths": [
+        "vertexestuary/solve/sweep.py"
+      ]
+    },
+    {
+      "id": "vertexestuary.solve.dense_system",
+      "responsibility": "生成用于复核的自由顶点边界值方程。",
+      "paths": [
+        "vertexestuary/solve/dense_system.py"
+      ]
+    },
+    {
+      "id": "vertexestuary.solve.elimination",
+      "responsibility": "用部分主元消元解带多个右端的系统。",
+      "paths": [
+        "vertexestuary/solve/elimination.py"
+      ]
+    },
+    {
+      "id": "vertexestuary.solve.iterate",
+      "responsibility": "运行迭代并保留实际收敛状态。",
+      "paths": [
+        "vertexestuary/solve/iterate.py"
+      ]
+    },
+    {
+      "id": "vertexestuary.solve.reference",
+      "responsibility": "逐个独立组件求稠密参考解。",
+      "paths": [
+        "vertexestuary/solve/reference.py"
+      ]
+    },
+    {
+      "id": "vertexestuary.report.result",
+      "responsibility": "保存概率行、活动范围及迭代状态。",
+      "paths": [
+        "vertexestuary/report/result.py"
+      ]
+    },
+    {
+      "id": "vertexestuary.report.render",
+      "responsibility": "通过稳定顶点名发布求解结果。",
+      "paths": [
+        "vertexestuary/report/render.py"
+      ]
+    },
+    {
+      "id": "vertexestuary.report.decision",
+      "responsibility": "按概率和置信下限形成预测或弃权。",
+      "paths": [
+        "vertexestuary/report/decision.py"
+      ]
+    },
+    {
+      "id": "vertexestuary.report.compare",
+      "responsibility": "比较同一图标签语义下的两份数值结果。",
+      "paths": [
+        "vertexestuary/report/compare.py"
+      ]
+    },
+    {
+      "id": "vertexestuary.report.coverage",
+      "responsibility": "汇总各组件的覆盖范围及种子支持。",
+      "paths": [
+        "vertexestuary/report/coverage.py"
+      ]
+    },
+    {
+      "id": "vertexestuary.work.solve",
+      "responsibility": "从图和用户种子执行完整扩散。",
+      "paths": [
+        "vertexestuary/work/solve.py"
+      ]
+    },
+    {
+      "id": "vertexestuary.work.rounds",
+      "responsibility": "在同一图上独立求解多组标注轮次。",
+      "paths": [
+        "vertexestuary/work/rounds.py"
+      ]
+    },
+    {
+      "id": "vertexestuary.work.holdout",
+      "responsibility": "将每个固定标签按留一轮次还原为预测目标。",
+      "paths": [
+        "vertexestuary/work/holdout.py"
+      ]
+    },
+    {
+      "id": "vertexestuary.sample",
+      "responsibility": "提供带平行边和无种子组件的本地输入。",
+      "paths": [
+        "vertexestuary/sample.py"
+      ]
+    },
+    {
+      "id": "vertexestuary.__init__",
+      "responsibility": "公开完整图扩散库的入口。",
+      "paths": [
+        "vertexestuary/__init__.py"
+      ]
+    },
+    {
+      "id": "vertexestuary.__main__",
+      "responsibility": "运行具名业务样例。",
+      "paths": [
+        "vertexestuary/__main__.py"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "components",
+      "name": "components",
+      "entry": "vertexestuary/__main__.py",
+      "success": "报告每个组件的种子与已有结果计数",
+      "failure": "无种子组件无概率结果",
+      "verification": "python3 -B -m vertexestuary components",
+      "steps": [
+        "装载 components 样例的公开输入",
+        "报告每个组件的种子与已有结果计数"
+      ],
+      "module_ids": [
+        "vertexestuary.graph.components",
+        "vertexestuary.labels.evidence",
+        "vertexestuary.work.solve",
+        "vertexestuary.report.coverage"
+      ]
+    },
+    {
+      "id": "degrees",
+      "name": "degrees",
+      "entry": "vertexestuary/__main__.py",
+      "success": "合并平行边后报告加权度",
+      "failure": "未知顶点的边被拒绝",
+      "verification": "python3 -B -m vertexestuary degrees",
+      "steps": [
+        "装载 degrees 样例的公开输入",
+        "合并平行边后报告加权度"
+      ],
+      "module_ids": [
+        "vertexestuary.graph.index",
+        "vertexestuary.graph.adjacency",
+        "vertexestuary.graph.degree"
+      ]
+    },
+    {
+      "id": "iterate",
+      "name": "iterate",
+      "entry": "vertexestuary/__main__.py",
+      "success": "同步迭代返回概率和实际残差",
+      "failure": "预算耗尽可显式报告未收敛",
+      "verification": "python3 -B -m vertexestuary iterate",
+      "steps": [
+        "装载 iterate 样例的公开输入",
+        "同步迭代返回概率和实际残差"
+      ],
+      "module_ids": [
+        "vertexestuary.solve.initial",
+        "vertexestuary.solve.sweep",
+        "vertexestuary.solve.iterate",
+        "vertexestuary.work.solve"
+      ]
+    },
+    {
+      "id": "direct",
+      "name": "direct",
+      "entry": "vertexestuary/__main__.py",
+      "success": "按组件直接求解同一边界方程",
+      "failure": "奇异系统无法发布参考值",
+      "verification": "python3 -B -m vertexestuary direct",
+      "steps": [
+        "装载 direct 样例的公开输入",
+        "按组件直接求解同一边界方程"
+      ],
+      "module_ids": [
+        "vertexestuary.solve.dense_system",
+        "vertexestuary.solve.elimination",
+        "vertexestuary.solve.reference",
+        "vertexestuary.work.solve"
+      ]
+    },
+    {
+      "id": "compare",
+      "name": "compare",
+      "entry": "vertexestuary/__main__.py",
+      "success": "给出两个概率解的最大差异",
+      "failure": "标签空间或结果覆盖不同即拒绝",
+      "verification": "python3 -B -m vertexestuary compare",
+      "steps": [
+        "装载 compare 样例的公开输入",
+        "给出两个概率解的最大差异"
+      ],
+      "module_ids": [
+        "vertexestuary.work.solve",
+        "vertexestuary.solve.reference",
+        "vertexestuary.report.compare"
+      ]
+    },
+    {
+      "id": "budget",
+      "name": "budget",
+      "entry": "vertexestuary/__main__.py",
+      "success": "有界轮次显示结果和收敛状态",
+      "failure": "无效轮次与容差被拒绝",
+      "verification": "python3 -B -m vertexestuary budget",
+      "steps": [
+        "装载 budget 样例的公开输入",
+        "有界轮次显示结果和收敛状态"
+      ],
+      "module_ids": [
+        "vertexestuary.solve.options",
+        "vertexestuary.solve.iterate",
+        "vertexestuary.work.solve",
+        "vertexestuary.report.render"
+      ]
+    },
+    {
+      "id": "decisions",
+      "name": "decisions",
+      "entry": "vertexestuary/__main__.py",
+      "success": "低置信与无种子结果可弃权",
+      "failure": "无效阈值被拒绝",
+      "verification": "python3 -B -m vertexestuary decisions",
+      "steps": [
+        "装载 decisions 样例的公开输入",
+        "低置信与无种子结果可弃权"
+      ],
+      "module_ids": [
+        "vertexestuary.work.solve",
+        "vertexestuary.report.render",
+        "vertexestuary.report.decision"
+      ]
+    },
+    {
+      "id": "rounds",
+      "name": "rounds",
+      "entry": "vertexestuary/__main__.py",
+      "success": "按输入顺序输出独立种子轮次",
+      "failure": "异轮种子串用会改变结果覆盖",
+      "verification": "python3 -B -m vertexestuary rounds",
+      "steps": [
+        "装载 rounds 样例的公开输入",
+        "按输入顺序输出独立种子轮次"
+      ],
+      "module_ids": [
+        "vertexestuary.work.rounds",
+        "vertexestuary.work.solve",
+        "vertexestuary.labels.seeds",
+        "vertexestuary.report.render"
+      ]
+    },
+    {
+      "id": "holdout",
+      "name": "holdout",
+      "entry": "vertexestuary/__main__.py",
+      "success": "重算留一标签的预测与弃权",
+      "failure": "撤回组件唯一种子导致弃权",
+      "verification": "python3 -B -m vertexestuary holdout",
+      "steps": [
+        "装载 holdout 样例的公开输入",
+        "重算留一标签的预测与弃权"
+      ],
+      "module_ids": [
+        "vertexestuary.work.holdout",
+        "vertexestuary.work.solve",
+        "vertexestuary.report.decision"
+      ]
+    },
+    {
+      "id": "validation",
+      "name": "validation",
+      "entry": "vertexestuary/__main__.py",
+      "success": "未知顶点种子的错误可见",
+      "failure": "未知顶点不能进入求解",
+      "verification": "python3 -B -m vertexestuary validation",
+      "steps": [
+        "装载 validation 样例的公开输入",
+        "未知顶点种子的错误可见"
+      ],
+      "module_ids": [
+        "vertexestuary.graph.index",
+        "vertexestuary.labels.seeds",
+        "vertexestuary.work.solve"
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      {
+        "id": "components",
+        "description": "报告每个组件的种子与已有结果计数",
+        "workflow_ids": [
+          "components"
+        ]
+      },
+      {
+        "id": "degrees",
+        "description": "合并平行边后报告加权度",
+        "workflow_ids": [
+          "degrees"
+        ]
+      },
+      {
+        "id": "iterate",
+        "description": "同步迭代返回概率和实际残差",
+        "workflow_ids": [
+          "iterate"
+        ]
+      },
+      {
+        "id": "direct",
+        "description": "按组件直接求解同一边界方程",
+        "workflow_ids": [
+          "direct"
+        ]
+      },
+      {
+        "id": "compare",
+        "description": "给出两个概率解的最大差异",
+        "workflow_ids": [
+          "compare"
+        ]
+      },
+      {
+        "id": "budget",
+        "description": "有界轮次显示结果和收敛状态",
+        "workflow_ids": [
+          "budget"
+        ]
+      },
+      {
+        "id": "decisions",
+        "description": "低置信与无种子结果可弃权",
+        "workflow_ids": [
+          "decisions"
+        ]
+      },
+      {
+        "id": "rounds",
+        "description": "按输入顺序输出独立种子轮次",
+        "workflow_ids": [
+          "rounds"
+        ]
+      },
+      {
+        "id": "holdout",
+        "description": "重算留一标签的预测与弃权",
+        "workflow_ids": [
+          "holdout"
+        ]
+      },
+      {
+        "id": "validation",
+        "description": "未知顶点种子的错误可见",
+        "workflow_ids": [
+          "validation"
+        ]
+      }
+    ]
+  }
+}
