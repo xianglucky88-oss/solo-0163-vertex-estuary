@@ -8,15 +8,15 @@ from ..solve.reference import reference
 from ..solve.residual import residual
 from ..report.render import publish
 
+
 def diffuse(graph, catalog, seeds, options=Options(), *, exact=False):
     encoded = encode_seeds(graph, catalog, seeds)
     groups = seeded_components(graph, encoded)
     width = len(catalog.labels)
     rows, free = initialize(groups, encoded, width)
     if exact:
-        rows = reference(graph.transition, rows, free, width, groups)
-        steps, error = 0, residual(graph.transition, rows, free, width)
-    else:
-        rows, steps, error = iterate(graph.transition, rows, free, width, options)
-    return publish(graph, catalog, rows, steps, error, options.tolerance)
-
+        rows = reference(graph.exact_transition, rows, free, width, groups)
+        error = residual(graph.transition, rows, free, width)
+        return publish(graph, catalog, rows, 0, error, options.tolerance, True)
+    rows, steps, error, converged = iterate(graph.transition, rows, free, width, options)
+    return publish(graph, catalog, rows, steps, error, options.tolerance, converged)
