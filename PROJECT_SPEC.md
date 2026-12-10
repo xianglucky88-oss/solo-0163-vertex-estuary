@@ -17,6 +17,15 @@
 - `vertexestuary/graph/components.py` — 独立标记图中的连通组件。
 - `vertexestuary/graph/model.py` — 持有不可变图快照。
 - `vertexestuary/graph/degree.py` — 计算图顶点的加权度。
+- `vertexestuary/encounters/model.py` — 双行者相遇/吸收查询与结果的不可变契约。
+- `vertexestuary/encounters/compile.py` — 冻结整图、合并平行边、按整图加权度归一化并标记种子类别。
+- `vertexestuary/encounters/kernels.py` — 起点可达支持上的单行者吸收内核（按需分配）。
+- `vertexestuary/encounters/solver.py` — 双行者相遇/吸收的稀疏配对动态规划。
+- `vertexestuary/encounters/oracle.py` — 相遇查询的独立稠密参考实现。
+- `vertexestuary/encounters/bundle_io.py` — 图/分区/种子分片与查询批次的宽容装载。
+- `vertexestuary/encounters/batch.py` — 按版本三元组分组编译的批量求解入口。
+- `vertexestuary/encounters/cli.py` — 命令行、内联请求与自动发现。
+- `vertexestuary/encounters/selfcheck.py` — 稀疏/稠密一致性自检与分片端到端。
 - `vertexestuary/labels/catalog.py` — 固定概率列使用的标签顺序。
 - `vertexestuary/labels/seeds.py` — 核对固定种子和标签目录的一致性。
 - `vertexestuary/labels/evidence.py` — 按组件定位可用于推断的种子。
@@ -58,5 +67,7 @@ Python 3.11.2, no external dependencies. The example module executes the library
 - `rounds`：按输入顺序输出独立种子轮次。异轮种子串用会改变结果覆盖。
 - `holdout`：重算留一标签的预测与弃权。撤回组件唯一种子导致弃权。
 - `validation`：未知顶点种子的错误可见。未知顶点不能进入求解。
+
+- `encounters`：两个不同起点的行者从第零步起在同一冻结图上独立行走，每一步按整图加权度归一化。首次进入种子即吸收；只有两位都在吸收期限内被不同类别种子吸收才计入终局。报告相遇期限内首次在同一步抵达同一非种子顶点的逐步条件概率、期限内未相遇的条件概率，以及终局条件的无条件概率；终局质量为零时标为不可估计，起点无邻居或到不了种子不产生吸收质量。改变分区、换边归属、重排查询或改变批大小后，逐步概率、未相遇概率与终局质量对独立参考值的绝对误差不超过 1e-9，且局部查询不按全图顶点数平方分配空间。
 
 公开工作流使用离线样例。测试套件延期。

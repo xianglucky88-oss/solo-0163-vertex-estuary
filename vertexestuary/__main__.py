@@ -11,7 +11,7 @@ from .work.rounds import rounds
 from .work.holdout import holdout
 
 CASES = ('components', 'degrees', 'iterate', 'direct', 'compare', 'budget',
-         'decisions', 'rounds', 'holdout', 'validation')
+         'decisions', 'rounds', 'holdout', 'validation', 'encounters')
 
 def run(case):
     graph, catalog, seeds = example()
@@ -33,11 +33,33 @@ def run(case):
         return [decisions(result) for result in rounds(graph, catalog, (seeds, {'reef': 'coastal'}), Options())]
     if case == 'holdout':
         return holdout(graph, catalog, seeds)
+    if case == 'encounters':
+        return run_encounters()
     try:
         diffuse(graph, catalog, {'absent': 'alpine'})
     except ValueError as exc:
         return str(exc)
     raise RuntimeError('invalid seed unexpectedly accepted')
+
+def run_encounters():
+    """两位行者从不同起点出发的相遇与不同类别吸收样例。"""
+    from .encounters import bundle_from_request, solve_bundle
+
+    request = {
+        'graph': {
+            'vertices': ['s-alpine', 's-coastal', 'ridge', 'pass', 'bend'],
+            'edges': [['s-alpine', 'ridge', 1], ['ridge', 'bend', 1],
+                      ['bend', 'pass', 1], ['pass', 's-coastal', 1],
+                      ['ridge', 'pass', 1]],
+        },
+        'partition': {'western': ['s-alpine', 'ridge'], 'central': ['bend', 'pass'],
+                      'eastern': ['s-coastal']},
+        'seeds': {'s-alpine': 'alpine', 's-coastal': 'coastal'},
+        'queries': [{'id': 'ridge-pass', 'start_a': 'ridge', 'start_b': 'pass',
+                     'meeting_deadline': 3, 'absorption_deadline': 6}],
+    }
+    result = solve_bundle(bundle_from_request(request))[0]
+    return result.to_dict()
 
 def main():
     parser = argparse.ArgumentParser()
