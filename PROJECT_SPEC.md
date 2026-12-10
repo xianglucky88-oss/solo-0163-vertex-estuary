@@ -17,6 +17,13 @@
 - `vertexestuary/graph/components.py` — 独立标记图中的连通组件。
 - `vertexestuary/graph/model.py` — 持有不可变图快照。
 - `vertexestuary/graph/degree.py` — 计算图顶点的加权度。
+- `vertexestuary/graph/source_adjacency.py` — 按来源保留平行边并合并整体邻接。
+- `vertexestuary/graph/scaled.py` — 来源正权重倍率下的稀疏转移权及其导数。
+- `vertexestuary/solve/local_system.py` — 组件尺度部分主元 LU 与多右端求解。
+- `vertexestuary/solve/boundary.py` — 组装组件边界方程并求概率与来源倍率导数。
+- `vertexestuary/report/grouped.py` — 按组留出复核的结果结构。
+- `vertexestuary/work/grouped_holdout.py` — 按组留出标签并评估平方误差与导数。
+- `vertexestuary/work/grouped_reference.py` — 重建图加迭代求解的独立参考值。
 - `vertexestuary/labels/catalog.py` — 固定概率列使用的标签顺序。
 - `vertexestuary/labels/seeds.py` — 核对固定种子和标签目录的一致性。
 - `vertexestuary/labels/evidence.py` — 按组件定位可用于推断的种子。
@@ -57,6 +64,7 @@ Python 3.11.2, no external dependencies. The example module executes the library
 - `decisions`：低置信与无种子结果可弃权。无效阈值被拒绝。
 - `rounds`：按输入顺序输出独立种子轮次。异轮种子串用会改变结果覆盖。
 - `holdout`：重算留一标签的预测与弃权。撤回组件唯一种子导致弃权。
+- `groupholdout`：按组留出标签, 交付每组可评估顶点数、各类别平均概率平方误差, 以及全批等权 MSE 对各来源正权重倍率的导数。
 - `validation`：未知顶点种子的错误可见。未知顶点不能进入求解。
 
 公开工作流使用离线样例。测试套件延期。

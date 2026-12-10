@@ -6,12 +6,13 @@ from .graph.degree import weighted_degrees
 from .report.compare import max_difference
 from .report.coverage import component_coverage
 from .report.decision import decisions
-from .sample import example
+from .sample import example, sourced_example
 from .work.rounds import rounds
 from .work.holdout import holdout
+from .work.grouped_holdout import grouped_holdout
 
 CASES = ('components', 'degrees', 'iterate', 'direct', 'compare', 'budget',
-         'decisions', 'rounds', 'holdout', 'validation')
+         'decisions', 'rounds', 'holdout', 'groupholdout', 'validation')
 
 def run(case):
     graph, catalog, seeds = example()
@@ -33,6 +34,10 @@ def run(case):
         return [decisions(result) for result in rounds(graph, catalog, (seeds, {'reef': 'coastal'}), Options())]
     if case == 'holdout':
         return holdout(graph, catalog, seeds)
+    if case == 'groupholdout':
+        sgraph, scatalog, sseeds, sgroups = sourced_example()
+        result = grouped_holdout(sgraph, scatalog, sseeds, sgroups, scatalog.labels)
+        return result.as_dict()
     try:
         diffuse(graph, catalog, {'absent': 'alpine'})
     except ValueError as exc:
@@ -48,4 +53,3 @@ def main():
 
 if __name__ == '__main__':
     main()
-
